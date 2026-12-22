@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Labala Sashank — Resume (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      color: #090a0b;
+      font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.38;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: #090a0b; text-decoration: none; }
+    .accent-link { color: #0097a7; font-weight: 600; }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 13mm 8mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    /* Crisp top cyan bar */
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5mm;
+      background: linear-gradient(90deg, #090a0b 0%, #090a0b 64%, #02d2e3 64%, #02d2e3 100%);
+    }
+
+    /* Header */
+    .header {
+      display: grid;
+      grid-template-columns: 22mm 1fr auto;
+      gap: 5mm;
+      align-items: center;
+      padding-bottom: 3.5mm;
+      border-bottom: 1.5px solid #090a0b;
+    }
+    .photo {
+      width: 22mm;
+      height: 22mm;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 1.5px solid #090a0b;
+      clip-path: polygon(0 0, calc(100% - 4mm) 0, 100% 4mm, 100% 100%, 0 100%);
+    }
+    .name {
+      font-family: "Oswald", Arial, sans-serif;
+      font-size: 24pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: #090a0b;
+    }
+    .name span { color: #0097a7; }
+    .role {
+      margin-top: 1.4mm;
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: #0097a7;
+      letter-spacing: 0.02em;
+    }
+    .badge-row {
+      margin-top: 1.6mm;
+      display: flex;
+      gap: 2mm;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.7mm 2.2mm;
+      background: #090a0b;
+      color: #02d2e3;
+    }
+    .badge.is-light {
+      background: #f0f6f8;
+      color: #090a0b;
+      border: 0.7px solid #cfd8dc;
+    }
+    .contact {
+      text-align: right;
+      font-size: 7.7pt;
+      line-height: 1.55;
+      color: #1f242c;
+    }
+    .contact strong { color: #0097a7; font-weight: 700; }
+
+    /* Summary */
+    .summary {
+      margin-top: 2.8mm;
+      padding: 2.2mm 3.2mm;
+      background: #f7fafb;
+      border-left: 2.8px solid #02d2e3;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1c2026;
+    }
+
+    /* Two-column body */
+    .body-grid {
+      margin-top: 3.5mm;
+      display: grid;
+      grid-template-columns: 62mm 1fr;
+      gap: 6mm;
+      flex: 1;
+    }
+
+    .section { margin-bottom: 3.1mm; }
+    .section:last-child { margin-bottom: 0; }
+    .sec-title {
+      font-family: "Oswald", Arial, sans-serif;
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #090a0b;
+      padding-bottom: 0.9mm;
+      margin-bottom: 1.7mm;
+      border-bottom: 1.4px solid #02d2e3;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .sec-title small {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 6.6pt;
+      color: #6b7280;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* Left column items */
+    .edu-school {
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: #090a0b;
+      line-height: 1.25;
+    }
+    .edu-degree { font-size: 7.9pt; color: #374151; margin-top: 0.6mm; }
+    .edu-meta {
+      margin-top: 1mm;
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: #0097a7;
+    }
+    .acad-row {
+      margin-top: 1.8mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      padding: 1mm 2mm;
+      background: #f7fafb;
+      border: 0.5px solid #e2e8f0;
+    }
+    .acad-row strong { color: #090a0b; }
+
+    .skill-group { margin-bottom: 1.6mm; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-label {
+      font-size: 7.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0097a7;
+      margin-bottom: 0.3mm;
+    }
+    .skill-vals {
+      font-size: 7.5pt;
+      color: #1f242c;
+      line-height: 1.28;
+    }
+
+    .list-tight {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+    .list-tight li {
+      position: relative;
+      padding-left: 2.8mm;
+      font-size: 7.45pt;
+      line-height: 1.28;
+      color: #1f242c;
+    }
+    .list-tight li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 1.8mm;
+      width: 1.4mm; height: 1.4mm;
+      background: #02d2e3;
+    }
+
+    /* Right column items */
+    .project {
+      margin-bottom: 3.3mm;
+      padding-bottom: 2.8mm;
+      border-bottom: 0.6px solid #e5e7eb;
+    }
+    .project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3mm;
+    }
+    .proj-name {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #090a0b;
+    }
+    .proj-tag {
+      font-size: 6.7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0097a7;
+      white-space: nowrap;
+    }
+    .proj-sub {
+      font-size: 7.4pt;
+      color: #4b5563;
+      font-weight: 500;
+      margin-bottom: 0.8mm;
+    }
+    .proj-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+    .proj-bullets li {
+      position: relative;
+      padding-left: 3mm;
+      font-size: 7.8pt;
+      color: #1f242c;
+      line-height: 1.35;
+    }
+    .proj-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0; top: 0;
+      color: #0097a7;
+      font-size: 7pt;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm 3.5mm;
+    }
+    .cert-item {
+      padding: 1.7mm 2.4mm;
+      border: 0.7px solid #dde3e8;
+      background: #fafcfd;
+    }
+    .cert-title {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #090a0b;
+      line-height: 1.2;
+    }
+    .cert-meta {
+      font-size: 6.9pt;
+      color: #4b5563;
+      margin-top: 0.5mm;
+      line-height: 1.25;
+    }
+    .cert-meta a { color: #0097a7; font-weight: 600; }
+
+    /* Footer */
+    .footer {
+      padding-top: 2.5mm;
+      border-top: 0.8px solid #d1d5db;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7pt;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .footer strong { color: #090a0b; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar"></div>
+
+    <div>
+      <!-- HEADER -->
+      <header class="header">
+        <img class="photo" src="assets/portrait-studio.jpg" alt="Labala Sashank">
+        <div>
+          <h1 class="name">LABALA <span>SASHANK</span></h1>
+          <div class="role">B.Tech ECE Student · VLSI &amp; Embedded Systems · IoT &amp; Automation</div>
+          <div class="badge-row">
+            <span class="badge">● NVIDIA 6G Developer</span>
+            <span class="badge is-light">SIH 2026 Qualified</span>
+            <span class="badge is-light">VVITU · 2025–2029</span>
+          </div>
+        </div>
+        <div class="contact">
+          <div>Srikakulam, Andhra Pradesh, India</div>
+          <div>+91 63099 22489</div>
+          <div><a href="mailto:labalasashank@gmail.com">labalasashank@gmail.com</a></div>
+          <div><a href="mailto:2025decbt10107@vvitu.ac.in">2025decbt10107@vvitu.ac.in</a></div>
+          <div>
+            <a class="accent-link" href="https://www.linkedin.com/in/labalasashank">LinkedIn</a> ·
+            <a class="accent-link" href="https://www.youtube.com/@sashankyoutuber107">YouTube</a> ·
+            <a class="accent-link" href="https://github.com/labalasashank">GitHub</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- SUMMARY -->
+      <div class="summary">
+        Second-year <strong>B.Tech Electronics &amp; Communication Engineering</strong> student at <strong>VVITU (8.22 CGPA)</strong> specializing in <strong>VLSI, Verilog/ModelSim RTL simulation, embedded prototyping, PCB design, and IoT automation</strong>. Active member of the <strong>NVIDIA 6G Developer Program</strong> and Smart India Hackathon 2026 internal qualifier (SIH26007). Seeking core internships in <strong>VLSI / Semiconductors, PCB Design, Embedded Firmware, and IoT</strong>.
+      </div>
+
+      <!-- TWO-COLUMN BODY -->
+      <div class="body-grid">
+        <!-- LEFT SIDEBAR -->
+        <aside>
+          <section class="section">
+            <h2 class="sec-title">Education</h2>
+            <div class="edu-school">Vasireddy Venkatadri International Technological University (VVITU)</div>
+            <div class="edu-degree">B.Tech — Electronics &amp; Communication Engineering</div>
+            <div class="edu-meta">2025 – 2029 &nbsp;|&nbsp; CGPA: 8.22 / 10</div>
+            <div class="acad-row"><span>Class XII (Intermediate)</span><strong>93.9%</strong></div>
+            <div class="acad-row"><span>Class X (SSC)</span><strong>86.0%</strong></div>
+          </section>
+
+          <section class="section">
+            <h2 class="sec-title">Technical Skills</h2>
+            <div class="skill-group">
+              <div class="skill-label">VLSI &amp; Hardware</div>
+              <div class="skill-vals">VLSI, Verilog, ModelSim, RTL Design, Digital Electronics, Electronic Circuits, Circuit Analysis &amp; Design, PCB Design</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-label">Embedded &amp; IoT</div>
+              <div class="skill-vals">ESP32, Arduino, STM32, Embedded C, Embedded Software, Sensors, Motor Control, IoT Systems, Automation</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-label">Programming</div>
+              <div class="skill-vals">C, C++, Python, Java (OOP), HTML</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-label">Tools &amp; Emerging</div>
+              <div class="skill-vals">MATLAB, AutoCAD, AI Bots, Quantum Fundamentals, NVIDIA AI Aerial (6G)</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-label">Creative &amp; Workflow</div>
+              <div class="skill-vals">PC Components, Photography, Videography, Video Editing, SEO, GitHub Copilot, Replit Agent</div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="sec-title">Achievements</h2>
+            <ul class="list-tight">
+              <li><strong>Smart India Hackathon 2026:</strong> Qualified internal round with <em>MineSafe (SIH26007)</em>.</li>
+              <li><strong>District 1st Place:</strong> Mathematics Competition, Class X.</li>
+              <li><strong>10.0 SGPA:</strong> AutoCAD Simulation.</li>
+              <li><strong>10.0 SGPA:</strong> Circuit Theory &amp; Analysis.</li>
+              <li><strong>Robotics Workshop:</strong> IEEE SB VVITU × Techfest IIT Bombay 2026 × Synaptix Robotics (Sep 2026).</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h2 class="sec-title">Internship Focus</h2>
+            <ul class="list-tight">
+              <li>VLSI / Semiconductor &amp; ASIC Design</li>
+              <li>PCB &amp; Electronic Circuit Design</li>
+              <li>Embedded Systems &amp; Firmware</li>
+              <li>IoT &amp; Electronics Automation</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h2 class="sec-title">Digital Presence</h2>
+            <ul class="list-tight">
+              <li><strong>YouTube:</strong> @sashankyoutuber107 (62 videos · 67.8K views · 122 subs)</li>
+              <li><strong>Instagram:</strong> @shashank_photovibes</li>
+              <li><strong>LinkedIn:</strong> 259+ connections · Verified</li>
+            </ul>
+          </section>
+        </aside>
+
+        <!-- RIGHT MAIN COLUMN -->
+        <main>
+          <section class="section">
+            <h2 class="sec-title">Selected Projects <small>05 BUILDS</small></h2>
+
+            <article class="project">
+              <div class="proj-head">
+                <div class="proj-name">MineSafe — Smart Mine Vehicle Safety System</div>
+                <span class="proj-tag">SIH26007 · ESP32</span>
+              </div>
+              <div class="proj-sub">Hardware Prototype · Embedded Systems &amp; Safety Automation &nbsp;|&nbsp; <a class="accent-link" href="https://www.youtube.com/watch?v=GOyQf_GNT7Q">Pitch Video (1.2K views)</a></div>
+              <ul class="proj-bullets">
+                <li>Built an ESP32-based prototype for obstacle detection and automated braking/safety response in low-visibility mining conditions (fog, dust, heavy rain).</li>
+                <li>Integrated ultrasonic distance sensing, environmental sensing, motor control, warning LEDs, buzzer alerts, and real-time LCD telemetry readout.</li>
+                <li>Qualified through the SIH 2026 Internal Hackathon with a scalable roadmap for long-range radar detection and central control-room monitoring.</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <div class="proj-head">
+                <div class="proj-name">Traffic Light Controller (RTL / FSM)</div>
+                <span class="proj-tag">Verilog · ModelSim</span>
+              </div>
+              <div class="proj-sub">Digital Logic Design · Synchronous Finite State Machine</div>
+              <ul class="proj-bullets">
+                <li>Modeled a deterministic multi-state RED/YELLOW/GREEN intersection controller using synchronous Verilog HDL.</li>
+                <li>Verified clocked state transitions, timing sequences, and reset recovery through ModelSim waveform simulation.</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <div class="proj-head">
+                <div class="proj-name">SCORO — Personal AI Assistant</div>
+                <span class="proj-tag">Python · AI Bots</span>
+              </div>
+              <div class="proj-sub">Conversational Interaction &amp; Task Automation</div>
+              <ul class="proj-bullets">
+                <li>Developed a personal AI assistant concept exploring chatbot integration, command parsing, and automated workflows for daily engineering productivity.</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <div class="proj-head">
+                <div class="proj-name">Agricultural Auto-Pesticide Vehicle</div>
+                <span class="proj-tag">Sensors · Robotics</span>
+              </div>
+              <div class="proj-sub">Automated Spraying Rover Concept</div>
+              <ul class="proj-bullets">
+                <li>Engineered an automated rover concept combining sensor arrays, embedded motor control, and targeted spraying patterns to target a <strong>15% reduction in chemical waste</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="project">
+              <div class="proj-head">
+                <div class="proj-name">SoftHub — Software Resource Platform</div>
+                <span class="proj-tag">HTML · Web UX</span>
+              </div>
+              <div class="proj-sub">Centralized Student Software Directory</div>
+              <ul class="proj-bullets">
+                <li>Built a centralized resource platform helping engineering freshers find required academic software, system requirements, and verified official download links.</li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="section">
+            <h2 class="sec-title">Certifications &amp; Programs <small>VERIFIED</small></h2>
+            <div class="cert-grid">
+              <div class="cert-item">
+                <div class="cert-title">NVIDIA 6G Developer Program</div>
+                <div class="cert-meta">NVIDIA · AI Aerial &amp; 5G/6G Wireless<br>Active Member (Dec 2026)</div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-title">Quantum Fundamentals Program</div>
+                <div class="cert-meta">WISER × AQV × Qubitech × VVITU<br>Feb 2026 · 1 Credit · ID: D45656F0</div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-title">Oracle Java Programmer (OOPs)</div>
+                <div class="cert-meta">CodeChef · ID: 4588993<br><a href="https://www.codechef.com/certificates/verify">Verify Credential →</a></div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-title">MATLAB Onramp (100%)</div>
+                <div class="cert-meta">MathWorks · Issued Dec 2025<br><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=1cc1da50-5714-4d45-bd15-c8d6b97d7b54&amp;">Verify Certificate →</a></div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-title">AI Tools Workshop</div>
+                <div class="cert-meta">Be10x · Issued Jun 2026<br><a href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd09971437936">Verify Certificate →</a></div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-title">C &amp; Python Programming</div>
+                <div class="cert-meta">Core Systems &amp; Automation<br>Certified · Academic &amp; Practical</div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span><strong>Labala Sashank</strong> · B.Tech ECE · VVITU (2025–2029)</span>
+      <span>Srikakulam, AP · Updated 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

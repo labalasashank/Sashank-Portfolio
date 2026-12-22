@@ -1,0 +1,15 @@
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Unused alternate local cutouts (kept on disk, excluded from Git)
+assets/hero-img2599-enhanced.png
+assets/portrait-sunglasses-cutout.png
+assets/banner-linkedin.jpg
+
+# Local Vercel state
+.vercel/

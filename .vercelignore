@@ -1,0 +1,10 @@
+# Exclude local-only helper scripts and docs from deployed bundle
+serve.ps1
+start-portfolio.bat
+README.txt
+README.md
+.git
+.gitignore
+assets/hero-img2599-enhanced.png
+assets/portrait-sunglasses-cutout.png
+assets/banner-linkedin.jpg
