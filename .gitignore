@@ -11,5 +11,7 @@ assets/hero-img2599-enhanced.png
 assets/portrait-sunglasses-cutout.png
 assets/banner-linkedin.jpg
 
-# Local Vercel state
+# Local Vercel state & secrets (never commit!)
 .vercel/
+vercel-recovery-codes*.txt
+node_modules/
